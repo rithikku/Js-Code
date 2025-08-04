@@ -1,0 +1,3 @@
+This is refering window object...
+# window = {this = window}
+# node = {} 

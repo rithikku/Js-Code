@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure</title>
+</head>
+<body style="background-color: black;">
+    <button id="orange">Orange</button>
+    <button id="green">Green</button>
+    <button id="yellow">Yellow</button>
+</body>
+
+<script>
+        function init(){
+            let name = "Rithik";
+            function displayName(){
+                console.log(name);
+            }
+            displayName();
+        }
+        init();
+
+
+        // Remember : Chote bado se maang sakte hain but, bade chote se nahi maang sakte, or Bhai Bhai Apne meh share nahi karenge...
+        function outer(){
+            let username = "Rithikk";
+            // console.log(secret);
+            function inner(){
+                let secret = "My123"
+                console.log("Inner", username);
+            }
+            function innerTwo(){
+                console.log("Inner Two", username);
+                console.log(secret);
+            }
+            inner();
+            innerTwo();
+        }
+        outer();
+        console.log("Too Outer", username);
+</script>
+
+<script>
+        // close means jab aap function return kar dete ho toh sirf function he return nahi hota pura scope return hota hai scope he nahi pura Lexical scope return hota hai...
+
+
+        // document.getElementById('orange').onclick = function(e){
+        //     e.preventDefault();
+        //     document.body.style.backgroundColor = 'orange';
+        // }
+
+        // document.getElementById('green').onclick = function(e){
+        //     document.body.style.backgroundColor = 'green';
+        // }
+
+
+        // Real world implementation
+        function clickHandler(color){
+            // document.body.style.backgroundColor = `${color}`;
+
+            return function(){
+                document.body.style.backgroundColor = `${color}`
+            }
+        }
+
+        document.getElementById('orange').onclick = clickHandler('orange');
+
+        document.getElementById('green').onclick = clickHandler('green');
+
+        document.getElementById('yellow').onclick = clickHandler('yellow');
+
+        
+    </script>
+</html>
