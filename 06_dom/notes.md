@@ -13,7 +13,7 @@ title.style.backgroundColor = 'yellow'; -- after storing into title variable we 
 title.style.padding = '15px'; -- set the paadding
 
 
-## -- Important --
+# Important 
 
 title.textContent
 'DOM learning on Chai or Code'
